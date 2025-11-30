@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: web-crawler
+  r2dbc:
+    password: webp4ge
+    username: webpage_admin
+    auto-commit: true
+    url:  r2dbc:mariadb://localhost:3307/webpages
+    pool:
+       max-size: 20
+       initial-size:  5
+
+crawler:
+ seed: https://www.linkedin.com/jobs/collections/recommended/?currentJobId=4136196699
+       https://www.foundit.in/search/jobs-in-chennai?searchId=aca38452-cad9-4f18-9fe6-35d2707e1769
+ depth: 3
+ schedule-delay-millis: 3600000
+
+ 
+ logging:
+   level:
+     '[org.springframework.boot.autoconfigure.data.r2dbc]': DEBUG
+     com.softtwig: info
+
+
+
+
+
+   sql:
+     init:
+       mode: always
